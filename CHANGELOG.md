@@ -3,6 +3,34 @@
 Registro de versões da plataforma MinervaMesh. Formato livre, em português,
 uma seção por versão, da mais recente para a mais antiga.
 
+## v1.2.3 (28/11/2026)
+
+Correções pedidas pelo orientador na revisão do PR do site do LabMFA
+(gustavorabello/labmfa#1). Os casos validados no TCC não mudam: a tag
+`v1.0-tcc` segue marcando o estado que gerou as figuras do relatório.
+
+- **Viga, carga pontual**: a força P entra no vetor de forças pelas funções
+  de forma de Hermite do elemento que contém o ponto de carga, em vez da
+  média nodal de uma gaussiana. A resultante vale P em qualquer malha (antes,
+  para P = 1.000 kN na viga de ponte: 1.994,73 kN com 20 elementos e
+  223,22 kN com 21) e os deslocamentos nodais coincidem com a solução
+  analítica. Os demais carregamentos ficam idênticos.
+- **Equação da onda**: o passo inicial inclui o termo de segunda ordem
+  (aceleração) e cada quadro é rotulado com o instante do estado desenhado.
+  No caso senoidal com CFL = 1 o erro em t = 0,5 s cai de 0,0787 (21 nós)
+  para a precisão de máquina; com CFL < 1 a convergência passa de primeira
+  para segunda ordem.
+- **Navier-Stokes**: o último lote de passos é limitado ao total solicitado
+  (50 passos com 30 por quadro paravam em 60). Com total múltiplo dos passos
+  por quadro, caso dos padrões da página, o resultado é idêntico.
+- **Botão Executar**: liberado em `py:done`, quando o `simulation.py` já
+  registrou o clique, e não mais em `py:ready`. Se o PyScript ou o
+  `simulation.py` não carregar, a área de status avisa e o botão fica
+  desabilitado, em vez de "Preparando..." indefinidamente.
+- **Modo embutido**: `data-mm-embedded="href|Nome"` acrescenta à barra um
+  link de volta ao site hospedeiro, também no menu. Sem o valor (ou fora do
+  modo embutido) nada muda.
+
 ## v1.2.2 (06/11/2026)
 
 Miniaturas do menu mais leves, sem mudança de aparência:
