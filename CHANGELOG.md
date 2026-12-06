@@ -3,6 +3,22 @@
 Registro de versões da plataforma MinervaMesh. Formato livre, em português,
 uma seção por versão, da mais recente para a mais antiga.
 
+## v1.2.4 (06/12/2026)
+
+Validação de entrada pedida na segunda revisão do PR do site do LabMFA
+(gustavorabello/labmfa#1, 03/12/2026). Com valor inválido, a página mostra
+uma mensagem clara e a simulação não começa. Com valores válidos, texto e
+imagens ficam idênticos aos da v1.2.3.
+
+- **Navier-Stokes, passos por quadro**: o campo ganha `min="1"`, e o Python
+  rejeita qualquer valor que não seja um inteiro ≥ 1 antes de trocar os botões
+  e chamar o solver. Antes, 0 ou −1 deixavam a simulação parada em `0 / 50`,
+  repetindo o mesmo quadro. Com 30 por quadro e 50 no total, a simulação
+  continua terminando em 50.
+- **Equação da onda, CFL**: o Python valida `0 < CFL ≤ 1` antes de calcular
+  `dt`. Antes, 1,1 rodava e a solução explodia, e 0 dava "float division by
+  zero". 0,8 e 1 continuam funcionando.
+
 ## v1.2.3 (28/11/2026)
 
 Correções pedidas pelo orientador na revisão do PR do site do LabMFA
