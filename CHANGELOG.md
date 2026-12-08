@@ -3,6 +3,27 @@
 Registro de versões da plataforma MinervaMesh. Formato livre, em português,
 uma seção por versão, da mais recente para a mais antiga.
 
+## v1.2.5 (07/12/2026)
+
+Estado inicial do botão Executar, pedido na terceira revisão do PR do site do
+LabMFA (gustavorabello/labmfa#1, 07/12/2026). Com os parâmetros padrão, texto
+e imagens dos dez módulos ficam idênticos aos da v1.2.4.
+
+- **Executar desabilitado no HTML**: o `#run-btn` dos dez módulos já nasce com
+  `disabled` e só é liberado em `py:done`, quando o `simulation.py` foi
+  inicializado com sucesso. Antes, o botão ficava habilitado enquanto o
+  `app.js` esperava o arquivo de idioma (`common.<lang>.json`): um clique
+  antes do `py:done` era ignorado, e um clique depois dele rodava com as
+  chaves de tradução cruas (`[btn.run]`).
+- **Aparência de ocupado desde o início**: antes do primeiro `await`, o botão
+  fica esmaecido e com o spinner; o rótulo "Preparando..." entra quando as
+  strings carregam. Os casos de falha da v1.2.3 (`core.js` ou `simulation.py`
+  bloqueado) continuam com o botão desabilitado e o aviso na área de status.
+
+No mesmo PR, a página e o app passam para `/education/minervamesh/` e
+`/education/minervamesh/app/`. A mudança é só no site (configuração do
+Pelican e `scripts/sync_minervamesh.sh` do fork); o app não depende do caminho.
+
 ## v1.2.4 (06/12/2026)
 
 Validação de entrada pedida na segunda revisão do PR do site do LabMFA
